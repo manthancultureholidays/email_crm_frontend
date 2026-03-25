@@ -1,0 +1,24 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  background: #f8fafc;
+}
+
+.main-content {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-expanded);
+  right: 0;
+  bottom: 0;
+  transition: left 0.25s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px;
+  box-sizing: border-box;
+}
+
+.layout.sidebar-collapsed .main-content {
+  left: var(--sidebar-collapsed);
+}
