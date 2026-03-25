@@ -3,9 +3,7 @@ import API_ENDPOINTS from '../config/apiConfig';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL
 
-// Seed in-memory token from localStorage on page load
-const storedToken = localStorage.getItem('liveApiToken');
-let accessToken = storedToken || null;
+let accessToken = localStorage.getItem('liveApiToken') || null;
 let isRefreshing = false;
 let refreshQueue = [];
 

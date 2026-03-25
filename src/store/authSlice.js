@@ -21,12 +21,14 @@ export const logoutUser = createAsyncThunk('auth/logoutUser', async () => {
   await logoutAPI();
 });
 
+const storedToken = localStorage.getItem('liveApiToken');
+
 const initialState = {
-  accessToken: null,
+  accessToken: storedToken || null,
   user: null,
   loading: false,
   error: null,
-  authReady: false,
+  authReady: !!storedToken, // if token exists, skip refresh wait
 };
 
 const authSlice = createSlice({
